@@ -59,7 +59,10 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .background(
                         color = DarkCharcoal,
-                        shape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
+                        shape = RoundedCornerShape(
+                            bottomStart = 28.dp,
+                            bottomEnd = 28.dp
+                        )
                     )
                     .padding(horizontal = 20.dp, vertical = 20.dp)
             ) {
@@ -76,21 +79,29 @@ fun HomeScreen(
                                 fontSize = 22.sp,
                                 fontWeight = FontWeight.Bold
                             )
+
                             Spacer(modifier = Modifier.height(4.dp))
+
                             Text(
                                 text = "Cari kos impianmu sekarang!",
                                 color = Color.White.copy(alpha = 0.75f),
                                 fontSize = 13.sp
                             )
                         }
+
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Surface(
                                 color = Color.White.copy(alpha = 0.16f),
                                 shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.clickable { onNavigateToAdmin() }
+                                modifier = Modifier.clickable {
+                                    onNavigateToAdmin()
+                                }
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                    modifier = Modifier.padding(
+                                        horizontal = 10.dp,
+                                        vertical = 6.dp
+                                    ),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
@@ -99,11 +110,19 @@ fun HomeScreen(
                                         tint = AccentGold,
                                         modifier = Modifier.size(16.dp)
                                     )
+
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text("Admin", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+
+                                    Text(
+                                        "Admin",
+                                        color = Color.White,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
                                 }
                             }
-                            IconButton(onClick = { }) {
+
+                            IconButton(onClick = {}) {
                                 Icon(
                                     imageVector = Icons.Outlined.Notifications,
                                     contentDescription = "Notifikasi",
@@ -118,9 +137,19 @@ fun HomeScreen(
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = onSearchChange,
-                        placeholder = { Text("Cari kos di sekitar...", color = TextSecondary, fontSize = 14.sp) },
+                        placeholder = {
+                            Text(
+                                "Cari kos di sekitar...",
+                                color = TextSecondary,
+                                fontSize = 14.sp
+                            )
+                        },
                         leadingIcon = {
-                            Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary)
+                            Icon(
+                                Icons.Default.Search,
+                                contentDescription = null,
+                                tint = TextSecondary
+                            )
                         },
                         singleLine = true,
                         shape = RoundedCornerShape(14.dp),
@@ -140,7 +169,9 @@ fun HomeScreen(
                             .fillMaxWidth()
                             .height(155.dp)
                             .clip(RoundedCornerShape(18.dp))
-                            .clickable { onNavigateToList() }
+                            .clickable {
+                                onNavigateToList()
+                            }
                     ) {
                         AsyncImage(
                             model = "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800&q=80",
@@ -148,6 +179,7 @@ fun HomeScreen(
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize()
                         )
+
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
@@ -160,32 +192,39 @@ fun HomeScreen(
                                     )
                                 )
                         )
+
                         Column(
                             modifier = Modifier
                                 .align(Alignment.CenterStart)
                                 .padding(16.dp)
                         ) {
                             Text(
-                                text = "Kos Modern
-Fasilitas Lengkap",
+                                text = "Kos Modern\nFasilitas Lengkap",
                                 color = Color.White,
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold,
                                 lineHeight = 22.sp
                             )
+
                             Spacer(modifier = Modifier.height(4.dp))
+
                             Text(
                                 text = "Nyaman, Aman, & Strategis",
                                 color = Color.White.copy(alpha = 0.8f),
                                 fontSize = 12.sp
                             )
+
                             Spacer(modifier = Modifier.height(12.dp))
+
                             Surface(
                                 color = Color.White.copy(alpha = 0.22f),
                                 shape = RoundedCornerShape(20.dp)
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                    modifier = Modifier.padding(
+                                        horizontal = 12.dp,
+                                        vertical = 6.dp
+                                    ),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
@@ -194,7 +233,9 @@ Fasilitas Lengkap",
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.SemiBold
                                     )
+
                                     Spacer(modifier = Modifier.width(4.dp))
+
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                         contentDescription = null,
@@ -216,10 +257,29 @@ Fasilitas Lengkap",
                     .padding(horizontal = 20.dp, vertical = 18.dp),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                QuickActionItem("Filter", Icons.Default.Tune, onClick = onNavigateToList)
-                QuickActionItem("Peta", Icons.Outlined.Map, onClick = onNavigateToMap)
-                QuickActionItem("Favorit", Icons.Default.Favorite, onClick = onNavigateToFavorites)
-                QuickActionItem("Pesananku", Icons.Outlined.ReceiptLong, onClick = onNavigateToBookings)
+                QuickActionItem(
+                    "Filter",
+                    Icons.Default.Tune,
+                    onClick = onNavigateToList
+                )
+
+                QuickActionItem(
+                    "Peta",
+                    Icons.Outlined.Map,
+                    onClick = onNavigateToMap
+                )
+
+                QuickActionItem(
+                    "Favorit",
+                    Icons.Default.Favorite,
+                    onClick = onNavigateToFavorites
+                )
+
+                QuickActionItem(
+                    "Pesananku",
+                    Icons.Outlined.ReceiptLong,
+                    onClick = onNavigateToBookings
+                )
             }
         }
 
@@ -237,37 +297,52 @@ Fasilitas Lengkap",
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary
                 )
+
                 Text(
                     text = "Lihat Semua →",
                     fontSize = 13.sp,
                     color = TextSecondary,
                     fontWeight = FontWeight.Medium,
-                    modifier = Modifier.clickable { onNavigateToList() }
+                    modifier = Modifier.clickable {
+                        onNavigateToList()
+                    }
                 )
             }
+
             Spacer(modifier = Modifier.height(10.dp))
         }
 
         val filtered = kosList.filter {
-            searchQuery.isBlank() || it.name.contains(searchQuery, ignoreCase = true) ||
+            searchQuery.isBlank() ||
+                it.name.contains(searchQuery, ignoreCase = true) ||
                 it.city.contains(searchQuery, ignoreCase = true)
         }
 
         items(filtered) { kos ->
             RecommendationKosCard(
                 kos = kos,
-                onClick = { onSelectKos(kos) },
-                onToggleFavorite = { onToggleFavorite(kos) }
+                onClick = {
+                    onSelectKos(kos)
+                },
+                onToggleFavorite = {
+                    onToggleFavorite(kos)
+                }
             )
         }
     }
 }
 
 @Composable
-fun QuickActionItem(label: String, icon: ImageVector, onClick: () -> Unit) {
+fun QuickActionItem(
+    label: String,
+    icon: ImageVector,
+    onClick: () -> Unit
+) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.clickable { onClick() }
+        modifier = Modifier.clickable {
+            onClick()
+        }
     ) {
         Surface(
             color = CardWhite,
@@ -284,7 +359,9 @@ fun QuickActionItem(label: String, icon: ImageVector, onClick: () -> Unit) {
                 )
             }
         }
+
         Spacer(modifier = Modifier.height(6.dp))
+
         Text(
             text = label,
             fontSize = 12.sp,
@@ -304,19 +381,30 @@ fun RecommendationKosCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 20.dp, vertical = 8.dp)
-            .clickable { onClick() },
+            .clickable {
+                onClick()
+            },
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = CardWhite),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+        colors = CardDefaults.cardColors(
+            containerColor = CardWhite
+        ),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 3.dp
+        )
     ) {
         Column {
-            Box(modifier = Modifier.height(170.dp).fillMaxWidth()) {
+            Box(
+                modifier = Modifier
+                    .height(170.dp)
+                    .fillMaxWidth()
+            ) {
                 AsyncImage(
                     model = kos.imageUrl,
                     contentDescription = kos.name,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
                 )
+
                 Surface(
                     color = DarkCharcoal.copy(alpha = 0.85f),
                     shape = RoundedCornerShape(8.dp),
@@ -325,7 +413,10 @@ fun RecommendationKosCard(
                         .padding(12.dp)
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        modifier = Modifier.padding(
+                            horizontal = 8.dp,
+                            vertical = 4.dp
+                        ),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
@@ -334,7 +425,9 @@ fun RecommendationKosCard(
                             tint = AccentGold,
                             modifier = Modifier.size(14.dp)
                         )
+
                         Spacer(modifier = Modifier.width(4.dp))
+
                         Text(
                             text = "${kos.rating}",
                             color = Color.White,
@@ -343,6 +436,7 @@ fun RecommendationKosCard(
                         )
                     }
                 }
+
                 Surface(
                     color = Color.White,
                     shape = CircleShape,
@@ -350,13 +444,23 @@ fun RecommendationKosCard(
                         .align(Alignment.TopEnd)
                         .padding(12.dp)
                         .size(34.dp)
-                        .clickable { onToggleFavorite() }
+                        .clickable {
+                            onToggleFavorite()
+                        }
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = if (kos.isFavorite) Icons.Default.Favorite else Icons.Outlined.FavoriteBorder,
+                            imageVector = if (kos.isFavorite) {
+                                Icons.Default.Favorite
+                            } else {
+                                Icons.Outlined.FavoriteBorder
+                            },
                             contentDescription = "Favorite",
-                            tint = if (kos.isFavorite) Color.Red else DarkCharcoal,
+                            tint = if (kos.isFavorite) {
+                                Color.Red
+                            } else {
+                                DarkCharcoal
+                            },
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -377,7 +481,9 @@ fun RecommendationKosCard(
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
                     )
+
                     Spacer(modifier = Modifier.height(4.dp))
+
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             imageVector = Icons.Default.LocationOn,
@@ -385,14 +491,18 @@ fun RecommendationKosCard(
                             tint = TextSecondary,
                             modifier = Modifier.size(14.dp)
                         )
+
                         Spacer(modifier = Modifier.width(3.dp))
+
                         Text(
                             text = kos.city,
                             fontSize = 12.sp,
                             color = TextSecondary
                         )
                     }
+
                     Spacer(modifier = Modifier.height(8.dp))
+
                     Row(verticalAlignment = Alignment.Bottom) {
                         Text(
                             text = formatRupiah(kos.pricePerMonth),
@@ -400,6 +510,7 @@ fun RecommendationKosCard(
                             fontWeight = FontWeight.ExtraBold,
                             color = TextPrimary
                         )
+
                         Text(
                             text = " /bulan",
                             fontSize = 12.sp,
